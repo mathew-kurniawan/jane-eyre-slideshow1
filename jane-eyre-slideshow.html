@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Jane Eyre: Whitcross Slideshow</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', serif;
+            background: #000;
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        .slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            background: linear-gradient(135deg,
+                var(--bg1, #2c3e50) 0%,
+                var(--bg2, #34495e) 50%,
+                var(--bg3, #1a252f) 100%);
+        }
+        .slide.active { opacity: 1; }
+        .slide-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255,255,255,0.5); }
+            to { text-shadow: 0 0 30px rgba(155,89,182,0.8), 0 0 40px rgba(52,152,219,0.6); }
+        }
+        .slide-text {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            line-height: 1.6;
+            max-width: 800px;
+            margin-bottom: 2rem;
+            background: rgba(0,0,0,0.5);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+        }
+        .slide-stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-bar {
+            width: 100px;
+            height: 12px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 0.5rem auto;
+        }
+        .health-bar { background: linear-gradient(90deg, #e74c3c, #c0392b); width: 100%; height: 100%; }
+        .hunger-bar { background: linear-gradient(90deg, #f39c12, #e67e22); width: 70%; height: 100%; }
+        .energy-bar { background: linear-gradient(90deg, #27ae60, #2ecc71); width: 85%; height: 100%; }
+        .emoji { font-size: 3rem; margin-bottom: 1rem; }
+        .controls {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+        }
+        .control-btn {
+            background: rgba(155,89,182,0.9);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+        .control-btn:hover { background: rgba(155,89,182,1); transform: scale(1.05); }
+        .progress {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #9b59b6, #3498db);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        .slide-number {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        @media (max-width: 768px) {
+            .slide-stats { flex-direction: column; gap: 1rem; }
+            .controls { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress"><div class="progress-fill"></div></div>
+    <div class="slide-number" id="slideNum">1/16</div>
+
+    <!-- SLIDE 1: TITLE -->
+    <div class="slide active" style="--bg1:#1a1a2e; --bg2:#16213e; --bg3:#0f3460;">
+        <div class="emoji">🌿</div>
+        <h1 class="slide-title">JANE EYRE</h1>
+        <div class="slide-text">The Whitcross Ordeal<br><small>Chapters 28-29</small></div>
+    </div>
+
+    <!-- SLIDE 2: WHITCROSS -->
+    <div class="slide" style="--bg1:#2c3e50; --bg2:#34495e; --bg3:#1a252f;">
+        <div class="emoji">🌍</div>
+        <h2 class="slide-title">Whitcross Crossroads</h2>
+        <div class="slide-text">Jane arrives destitute at lonely Whitcross.<br>
+        Forgotten parcel = no money, no belongings.<br>
+        "ABSOLUTELY DESTITUTE" amid vast moorland.</div>
+        <div class="slide-stats">
+            <div class="stat"><div>Health</div><div class="stat-bar"><div class="health-bar"></div></div></div>
+            <div class="stat"><div>Hunger</div><div class="stat-bar"><div class="hunger-bar"></div></div></div>
+            <div class="stat"><div>Energy</div><div class="stat-bar"><div class="energy-bar"></div></div></div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: SHELTER -->
+    <div class="slide" style="--bg1:#7f8c8d; --bg2:#95a5a6; --bg3:#bdc3c7;">
+        <div class="emoji">🪨</div>
+        <h2 class="slide-title">Rock Shelter</h2>
+        <div class="slide-text">"What was I to do? Where to go?"<br>
+        Frightened by sounds, calmed by silence.<br>
+        Last bread + bilberries. Prays for Rochester.<br><strong>Day 2</strong></div>
+    </div>
+
+    <!-- SLIDE 4: MORNING -->
+    <div class="slide" style="--bg1:#f39c12; --bg2:#e67e22; --bg3:#d35400;">
+        <div class="emoji">🌅</div>
+        <h2 class="slide-title">Desperate Morning</h2>
+        <div class="slide-text">Bright day, but hunger returns fiercely.<br>
+        Weakness forces her toward village.<br><strong>Day 3</strong></div>
+    </div>
+
+    <!-- SLIDE 5: VILLAGE INDIFFERENCE -->
+    <div class="slide" style="--bg1:#95a5a6; --bg2:#7f8c8d; --bg3:#bdc3c7;">
+        <div class="emoji">🏘️</div>
+        <h2 class="slide-title">Village Indifference</h2>
+        <div class="slide-text">"Is there any dressmaker?"<br>
+        "Poor folk mun get on as they can."<br>
+        Vague answers, no help.</div>
+    </div>
+
+    <!-- SLIDE 6: SHOP HUMILIATION -->
+    <div class="slide" style="--bg1:#e74c3c; --bg2:#c0392b; --bg3:#a93226;">
+        <div class="emoji">🥖</div>
+        <h2 class="slide-title">Shop Rejection</h2>
+        <div class="slide-text">"Would you give me a roll for this handkerchief?"<br>
+        "Nay, I never sold stuff that way."<br>
+        Pride vs. survival - deep humiliation.</div>
+    </div>
+
+    <!-- SLIDE 7: FARMER MERCY -->
+    <div class="slide" style="--bg1:#27ae60; --bg2:#2ecc71; --bg3:#58d68d;">
+        <div class="emoji">🍞</div>
+        <h2 class="slide-title">Farmer's Bread</h2>
+        <div class="slide-text">"Will you give me a piece of bread? I am very hungry."<br>
+        Small act of kindness briefly sustains her.<br><strong>Day 4</strong></div>
+    </div>
+
+    <!-- SLIDE 8: PIG FOOD -->
+    <div class="slide" style="--bg1:#f39c12; --bg2:#e67e22; --bg3:#d35400;">
+        <div class="emoji">🐷</div>
+        <h2 class="slide-title">Lowest Point</h2>
+        <div class="slide-text">"Give it to her if she's a beggar. T' pig doesn't want it."<br>
+        Jane eats desperately, fallen completely.<br><strong>Day 5</strong></div>
+    </div>
+
+    <!-- SLIDE 9: THE LIGHT -->
+    <div class="slide" style="--bg1:#3498db; --bg2:#2980b9; --bg3:#1f618d;">
+        <div class="emoji">🌟</div>
+        <h2 class="slide-title">Distant Light</h2>
+        <div class="slide-text">"I feel I cannot go much farther,"<br>
+        But faith drives her forward through rain,<br>
+        falling and rising repeatedly.</div>
+    </div>
+
+    <!-- SLIDE 10: THE HOUSE -->
+    <div class="slide" style="--bg1:#f8c471; --bg2:#f39c12; --bg3:#e67e22;">
+        <div class="emoji">🏠</div>
+        <h2 class="slide-title">Moor House</h2>
+        <div class="slide-text">Through window: warmth! Hannah knits.<br>
+        Diana & Mary read/study. "Listen, Diana..."<br>
+        Intellectual calm contrasts her suffering.</div>
+    </div>
+
+    <!-- SLIDE 11: HANNAH REJECTS -->
+    <div class="slide" style="--bg1:#e74c3c; --bg2:#c0392b; --bg3:#a93226;">
+        <div class="emoji">🚪</div>
+        <h2 class="slide-title">Turned Away</h2>
+        <div class="slide-text">"I want a night's shelter… a morsel of bread."<br>
+        "We can't take vagrants!" Door slams.<br>
+        "Where shall I go? I must die!"</div>
+    </div>
+
+    <!-- SLIDE 12: ST. JOHN -->
+    <div class="slide" style="--bg1:#3498db; --bg2:#2980b9; --bg3:#1f618d;">
+        <div class="emoji">✨</div>
+        <h2 class="slide-title">St. John Arrives</h2>
+        <div class="slide-text">"All men must die, but all are not condemned<br>
+        to meet a doom like yours."<br>
+        "Let me do my duty in admitting her."</div>
+    </div>
+
+    <!-- SLIDE 13: RESCUE -->
+    <div class="slide" style="--bg1:#27ae60; --bg2:#2ecc71; --bg3:#58d68d;">
+        <div class="emoji">❤️</div>
+        <h2 class="slide-title">Compassion!</h2>
+        <div class="slide-text">Diana & Mary: "Try to eat."<br>
+        St. John: "Not too much at first."<br>
+        "Jane Elliott." "I trust you… do as you like."</div>
+    </div>
+
+    <!-- SLIDE 14: VICTORY -->
+    <div class="slide" style="--bg1:#9b59b6; --bg2:#8e44ad; --bg3:#7d3c98;">
+        <div class="emoji">🏆</div>
+        <h2 class="slide-title">Jane Survives!</h2>
+        <div class="slide-text">They recognize her dignity and suffering.<br>
+        Food, warmth, protection after long ordeal.<br>
+        <strong>FAITH & RESILIENCE TRIUMPH!</strong></div>
+    </div>
+
+    <!-- SLIDE 15: REFLECTION -->
+    <div class="slide" style="--bg1:#34495e; --bg2:#2c3e50; --bg3:#1a252f;">
+        <div class="emoji">📖</div>
+        <h2 class="slide-title">Themes</h2>
+        <div class="slide-text">Isolation → Desperation → Humiliation →<br>
+        Faith → Resilience → Compassion<br>
+        Nature as "mother" → Human kindness</div>
+    </div>
+
+    <!-- SLIDE 16: END -->
+    <div class="slide" style="--bg1:#ecf0f1; --bg2:#bdc3c7; --bg3:#95a5a6; color:#2c3e50;">
+        <div class="emoji">🌟</div>
+        <h2 class="slide-title">The End</h2>
+        <div class="slide-text">Relive Jane's journey anytime.<br>
+        <strong>Charlotte Brontë - Jane Eyre</strong><br><br>
+        Created with ❤️ for literature lovers</div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" onclick="prevSlide()">⏮️ Previous</button>
+        <button class="control-btn" onclick="nextSlide()">⏭️ Next</button>
+        <button class="control-btn" onclick="toggleAuto()">⏸️ Auto-play</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        let autoPlay = false;
+        let autoInterval;
+
+        const slides = document.querySelectorAll('.slide');
+        const progressFill = document.querySelector('.progress-fill');
+        const slideNum = document.getElementById('slideNum');
+
+        function updateSlide() {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentSlide);
+            });
+            progressFill.style.width = ((currentSlide + 1) / slides.length * 100) + '%';
+            slideNum.textContent = `${currentSlide + 1}/${slides.length}`;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlide();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlide();
+        }
+
+        function toggleAuto() {
+            autoPlay = !autoPlay;
+            if (autoPlay) {
+                autoInterval = setInterval(nextSlide, 4000);
+            } else {
+                clearInterval(autoInterval);
+            }
+        }
+
+        // Auto-start
+        setTimeout(() => toggleAuto(), 2000);
+
+        // Keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === ' ') toggleAuto();
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>
